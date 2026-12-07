@@ -1,15 +1,15 @@
 {
-  "about": "The pinned gVisor (runsc) release, the flags every runsc container gets, the syscall families runsc traces, and the paths the trace summary treats as expected. scripts/install-runsc.sh installs exactly this bundle (sha512 checked, nothing else accepted) and registers it as the Docker runtime 'runsc', and mounts log_dir as a filesystem of its own of trace_fs_mb (a loop-mounted ext4 file), so traces can never fill the runner's disk, puts Docker's data-root (docker_root: images, containers and their logs) on another filesystem of its own of docker_fs_mb and docker_fs_inodes with its volumes folder on a third of volume_fs_mb and volume_fs_inodes, all reserved up front, so neither a pulled image, a container's output (container_logs, per container and as the daemon default) nor a target's work volume can fill the runner's disk or run it out of inodes; the harness stops a container whose trace passes trace_max_mb; src/runsc.mjs turns this file into runsc flags and summarises the traces. Recorded 21 Nov 2026; change only by a reviewed commit.",
-  "release": "20261116.0",
+  "about": "The pinned gVisor (runsc) release, the flags every runsc container gets, the syscall families runsc traces, and the paths the trace summary treats as expected. scripts/install-runsc.sh installs exactly this bundle (sha512 checked, nothing else accepted) and registers it as the Docker runtime 'runsc', and mounts log_dir as a filesystem of its own of trace_fs_mb (a loop-mounted ext4 file), so traces can never fill the runner's disk, puts Docker's data-root (docker_root: images, containers and their logs) on another filesystem of its own of docker_fs_mb and docker_fs_inodes with its volumes folder on a third of volume_fs_mb and volume_fs_inodes, all reserved up front, so neither a pulled image, a container's output (container_logs, per container and as the daemon default) nor a target's work volume can fill the runner's disk or run it out of inodes; the harness stops a container whose trace passes trace_max_mb; src/runsc.mjs turns this file into runsc flags and summarises the traces. Recorded 7 Dec 2026; change only by a reviewed commit.",
+  "release": "20261130.0",
   "runtime": "runsc",
   "bundles": {
     "x86_64": {
-      "url": "https://storage.googleapis.com/gvisor/releases/release/20261116.0/x86_64/gvisor.tar.bz2",
-      "sha512": "c87d792d5842efb70c38ee822124cfe0821a547715e7abcf3f2b14997cd02784edaa0b91e238ec5c27a25a1b9e00bf98113398eb62a0778d8d20d4e222f8b0e0"
+      "url": "https://storage.googleapis.com/gvisor/releases/release/20261130.0/x86_64/gvisor.tar.bz2",
+      "sha512": "8f8f9763dc3dc7df0962ad1cd694d06542154f9b56bfc5d385d94efb698a55e5bef9835841840f173725c3a8f029c33d786f6902225dbd05edeb5984fa2c2a55"
     },
     "aarch64": {
-      "url": "https://storage.googleapis.com/gvisor/releases/release/20261116.0/aarch64/gvisor.tar.bz2",
-      "sha512": "a64ce2d5ba6825a0a6459ee6a9ce40164749c2d276a945b885673988c4e545e66b2f4ef3a08e068a26cca676061c8c5e8ba982156feb786f0eab995f5b8b854d"
+      "url": "https://storage.googleapis.com/gvisor/releases/release/20261130.0/aarch64/gvisor.tar.bz2",
+      "sha512": "a4b84d18a5908a9aecf9fc4267d0832d8232a7cb199bd0b29a71c7f08aace9935a2fc98f543b29ac1479524a59a2837ba5e1716d2cf81cf1d0714cb83d07c617"
     }
   },
   "install_dir": "/usr/local/lib/isokron-gvisor",
